@@ -1,0 +1,16 @@
+// AERO iOS Build Configuration
+// Note: In Xcode .xcconfig files, "$()" prevents "//" from being parsed as a comment.
+
+PRODUCT_BUNDLE_IDENTIFIER = com.aero.travel
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+
+// Live AERO Spring Boot backend base URL (HTTPS required for non-local hosts)
+AERO_API_BASE_URL = https:/$()/aero-backend-muy9.onrender.com/
+
+// Web Client ID configured on aero-backend (used as GIDServerClientID so Google mints aud=WebClientID)
+GOOGLE_WEB_CLIENT_ID = 454321562817-tuos0pmj1n4g01bk6jg3unfd1k57hlpc.apps.googleusercontent.com
+
+// Google Cloud iOS OAuth 2.0 Client ID (project 454321562817, bundle ID com.aero.travel)
+GOOGLE_IOS_CLIENT_ID = 454321562817-r9aqb47nrqo8sbgtu7k9u9nvv3bdjukq.apps.googleusercontent.com
+GOOGLE_IOS_REVERSED_CLIENT_ID = com.googleusercontent.apps.454321562817-r9aqb47nrqo8sbgtu7k9u9nvv3bdjukq

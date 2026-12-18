@@ -1,0 +1,92 @@
+name: iOS Build & Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Build Unsigned IPA & Run XCTest
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect Xcode and SDKs
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Resolve Swift Package dependencies
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project Aero.xcodeproj \
+            -scheme Aero
+
+      - name: Run AeroTests on iOS Simulator
+        run: |
+          SIM_UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)['devices']
+          iphones = [
+              (runtime, dev['udid'], dev['name'])
+              for runtime, devs in sorted(data.items(), reverse=True)
+              if 'SimRuntime.iOS' in runtime
+              for dev in devs
+              if dev.get('isAvailable') and 'iPhone' in dev.get('name', '')
+          ]
+          assert iphones, 'No available iPhone simulator found'
+          print(f'Selected simulator: {iphones[0][2]} ({iphones[0][0]})', file=sys.stderr)
+          print(iphones[0][1])
+          ")
+          echo "Using Simulator UDID: $SIM_UDID"
+          xcodebuild test \
+            -project Aero.xcodeproj \
+            -scheme Aero \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -parallel-testing-enabled NO \
+            -resultBundlePath build/TestResults.xcresult
+
+      - name: Build Release Aero.app (unsigned for device)
+        run: |
+          xcodebuild build \
+            -project Aero.xcodeproj \
+            -scheme Aero \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package Aero-unsigned.ipa
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/Aero.app"
+          test -d "$APP_PATH"
+          rm -rf build/Payload build/Aero-unsigned.ipa
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/
+          (cd build && zip -qr Aero-unsigned.ipa Payload)
+          ls -lh build/Aero-unsigned.ipa
+          unzip -l build/Aero-unsigned.ipa | head -n 40
+
+      - name: Upload Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aero-unsigned-ipa
+          path: build/Aero-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Test Result Bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aero-TestResults
+          path: build/TestResults.xcresult
+          if-no-files-found: ignore
+          retention-days: 7

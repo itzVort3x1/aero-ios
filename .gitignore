@@ -1,0 +1,9 @@
+# Xcode user-specific and build artifacts
+xcuserdata/
+*.xcuserdatad
+DerivedData/
+build/
+.DS_Store
+*.ipa
+*.dSYM
+*.dSYM.zip

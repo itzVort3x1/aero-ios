@@ -1,0 +1,694 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		030C77D4AF4342C952F22206 /* AeroScreenShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F6828A4B206978AE106CAD0 /* AeroScreenShell.swift */; };
+		039B690E3EA905503B3B4ACA /* AeroNetworkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 213E1A1A8CA5B380D2B7ECCB /* AeroNetworkClient.swift */; };
+		0B4BE5BA4B36C35DA639C296 /* AuthPreviewViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95A0988BFDEACA6DF5316F87 /* AuthPreviewViews.swift */; };
+		0F46096FEBEF1045C46FE10D /* AeroLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8443E5CAF261D4887E121590 /* AeroLogger.swift */; };
+		1B14F2B5853B671892CE8107 /* AeroStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D00FEF65AD40EB944978624 /* AeroStore.swift */; };
+		1CA3DF8BC1AC077419D5575A /* AeroPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E9081D70CB4E506E5021E8 /* AeroPalette.swift */; };
+		435C10C18A4A0D2DD176BFFE /* JwtExpiryDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0DB41C6EAF89F575437A7F4 /* JwtExpiryDecoder.swift */; };
+		440EB9403D0AEA3CA8F5328B /* ProfileCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFA1AB049EDDE8A8BBA1A110 /* ProfileCatalog.swift */; };
+		4BFE82CD6C6483C362CBC46D /* AeroTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = B65D7D7517D27994E742619F /* AeroTypography.swift */; };
+		4F2A1D7BDA1AB80B2E3D3C32 /* MockURLProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF744A23FA6117FC07C1C4E1 /* MockURLProtocol.swift */; };
+		559AB6F5E28A35147332E93E /* APIErrorParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8844C1DF5BC054A2DD2DAE /* APIErrorParser.swift */; };
+		58C2D7676D3D8C65319285B9 /* JwtAndNetworkSecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3108B27CE41CB68BEF1325D /* JwtAndNetworkSecurityTests.swift */; };
+		5BBFFFEECF8D19EB758F209E /* LoginCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B8FC67C362E463895B13BCD /* LoginCatalog.swift */; };
+		5DA707E4B35379F036A7A3CF /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55F611E434681280F56DC4ED /* LoginView.swift */; };
+		69B54B85A62EF4C4D3BCF086 /* AeroAuthAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9519BD9AE400BB039E043DF /* AeroAuthAPI.swift */; };
+		6BE4A01CBFEF3A6F1B3BF346 /* AeroSkeleton.swift in Sources */ = {isa = PBXBuildFile; fileRef = B139DA59086CA4A983F9F06C /* AeroSkeleton.swift */; };
+		75F3E3E2C8EE73BFAA1195B2 /* AeroBadges.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5E4867F1F3589D99094888 /* AeroBadges.swift */; };
+		76D69D00BED1AC9827091DE0 /* GoogleIDTokenClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94E9A6CFC7913A4F20E9F5EF /* GoogleIDTokenClient.swift */; };
+		7D48998B67A6111C27939F39 /* BiometricAuthenticator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF8B2E35983016F1DAE39B0 /* BiometricAuthenticator.swift */; };
+		8589778C8031CBE911CD58D9 /* AeroButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF3E0A0723ED764CD651F6DC /* AeroButtons.swift */; };
+		8FA55BD9D5ADFFA029DCA1F3 /* RemoteAuthRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0026925C241B27103E7AD4FA /* RemoteAuthRepositoryTests.swift */; };
+		942599FC9917393E9C80E862 /* AeroStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4813690475C3E22EBFA90810 /* AeroStoreTests.swift */; };
+		951500FDEA6988059AADF3AB /* AuthProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E1BF4DE2F2687A65468703F /* AuthProtocols.swift */; };
+		97EBD548712DF62AE9073B55 /* AeroApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC47AAA77659DB504E97C6A6 /* AeroApp.swift */; };
+		9AA23849E738F64AE6B3F6B0 /* KeychainSessionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B848F87FD1EE3110EC303319 /* KeychainSessionStoreTests.swift */; };
+		ABCA4F576A0F23382E8DC378 /* TravelPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0846645226744A20897C74D /* TravelPreferences.swift */; };
+		B0DDC12C0FB111C5F18D774E /* AeroBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07EA3B35B59BC03541A8030D /* AeroBackdrop.swift */; };
+		B589292F106509A4A495EAFE /* TestFakes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B41336D08114B718AA20D20A /* TestFakes.swift */; };
+		B9520757E95B9D195D0B7FD8 /* PrivacySnapshotOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA4C89CF0C55D609A8A7CB0 /* PrivacySnapshotOverlay.swift */; };
+		BA7858F00EF1CDB4C6A0DEB9 /* AeroShapes.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADE23EA343D10CA89B568912 /* AeroShapes.swift */; };
+		BCF50EFD8BFB90F1EA56329B /* AeroSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35D95976F3116C7D3E4D934D /* AeroSettings.swift */; };
+		C0F981B586809F54574987AF /* KeychainSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1326A77E7A7E9D3193D50C3 /* KeychainSessionStore.swift */; };
+		C7129A76CD29AD3A333AB1C1 /* AeroPassportCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E183DCDEF6DD4AB3E48FB6A1 /* AeroPassportCard.swift */; };
+		CBC1B8F80B7FC98F08761393 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EF344DD1169CB25F53152005 /* PrivacyInfo.xcprivacy */; };
+		D19F3763D322431785C5340C /* AuthModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097CDBC16404DBB87D9B2F7A /* AuthModels.swift */; };
+		D3C61D9E07CEF5071EFEDC51 /* AeroAppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF0F5A55A192B46BB8D8C160 /* AeroAppContainer.swift */; };
+		DDA7739F52EA90F119857F10 /* AeroCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = C78A4B78BD90FDB0AB797FE6 /* AeroCards.swift */; };
+		DDDD8866350DDA5C5FF70941 /* RemoteAuthRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E85CD84CAAAA1CDE7160F4 /* RemoteAuthRepository.swift */; };
+		E5BE866A5434B7C5103BA76C /* AeroSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365AE73D76B108BEE647ECAF /* AeroSpacing.swift */; };
+		E7CB4E572FDEDC78C8DEF033 /* AeroRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15867B8814F582D4374DD3DA /* AeroRoute.swift */; };
+		EB8C1F6CBAF00DACE81AF922 /* AeroTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9D22ED6C9489E013D0E82D2 /* AeroTheme.swift */; };
+		EC756114F67C8C915EE6F35E /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F27ACD7A60BE1263FADCA9D /* ProfileView.swift */; };
+		F4E4584687F4D69EC226A0C1 /* UserDefaultsPreferencesRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECF9F6E8EFB354BE7BAA0DC3 /* UserDefaultsPreferencesRepository.swift */; };
+		FC41047AB4CB39ED2F01AFE6 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF16646FB67B115744FEB2C /* AppEnvironment.swift */; };
+		FC7F2B2B00AEEC2214B51AE3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AC14AF0B2014DD52C91E1B70 /* Assets.xcassets */; };
+		17E00F4296AFA4010E82C1FA /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 4E161C610B1323BD9752A2F2 /* GoogleSignIn */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		914B50F7E15F6F4D8DE56FCB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 16EEAF57BAFC2A41CAB7C99A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 42D9433FDC05FC4C58331F21;
+			remoteInfo = Aero;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		BEC83F2CBBBAA26781DABB2B /* Aero.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aero.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1BD76219085DBF50FCB93C5F /* AeroTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AeroTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FC47AAA77659DB504E97C6A6 /* AeroApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroApp.swift; sourceTree = "<group>"; };
+		AC14AF0B2014DD52C91E1B70 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5BF16646FB67B115744FEB2C /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		8443E5CAF261D4887E121590 /* AeroLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroLogger.swift; sourceTree = "<group>"; };
+		6CF8B2E35983016F1DAE39B0 /* BiometricAuthenticator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricAuthenticator.swift; sourceTree = "<group>"; };
+		F1326A77E7A7E9D3193D50C3 /* KeychainSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainSessionStore.swift; sourceTree = "<group>"; };
+		8BA4C89CF0C55D609A8A7CB0 /* PrivacySnapshotOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacySnapshotOverlay.swift; sourceTree = "<group>"; };
+		63E9081D70CB4E506E5021E8 /* AeroPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroPalette.swift; sourceTree = "<group>"; };
+		ADE23EA343D10CA89B568912 /* AeroShapes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroShapes.swift; sourceTree = "<group>"; };
+		365AE73D76B108BEE647ECAF /* AeroSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroSpacing.swift; sourceTree = "<group>"; };
+		C9D22ED6C9489E013D0E82D2 /* AeroTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroTheme.swift; sourceTree = "<group>"; };
+		B65D7D7517D27994E742619F /* AeroTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroTypography.swift; sourceTree = "<group>"; };
+		EF0F5A55A192B46BB8D8C160 /* AeroAppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroAppContainer.swift; sourceTree = "<group>"; };
+		A9519BD9AE400BB039E043DF /* AeroAuthAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroAuthAPI.swift; sourceTree = "<group>"; };
+		94E9A6CFC7913A4F20E9F5EF /* GoogleIDTokenClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleIDTokenClient.swift; sourceTree = "<group>"; };
+		F0DB41C6EAF89F575437A7F4 /* JwtExpiryDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JwtExpiryDecoder.swift; sourceTree = "<group>"; };
+		63E85CD84CAAAA1CDE7160F4 /* RemoteAuthRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteAuthRepository.swift; sourceTree = "<group>"; };
+		DC8844C1DF5BC054A2DD2DAE /* APIErrorParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIErrorParser.swift; sourceTree = "<group>"; };
+		213E1A1A8CA5B380D2B7ECCB /* AeroNetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroNetworkClient.swift; sourceTree = "<group>"; };
+		ECF9F6E8EFB354BE7BAA0DC3 /* UserDefaultsPreferencesRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsPreferencesRepository.swift; sourceTree = "<group>"; };
+		097CDBC16404DBB87D9B2F7A /* AuthModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthModels.swift; sourceTree = "<group>"; };
+		6E1BF4DE2F2687A65468703F /* AuthProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthProtocols.swift; sourceTree = "<group>"; };
+		15867B8814F582D4374DD3DA /* AeroRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroRoute.swift; sourceTree = "<group>"; };
+		B0846645226744A20897C74D /* TravelPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelPreferences.swift; sourceTree = "<group>"; };
+		9D00FEF65AD40EB944978624 /* AeroStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroStore.swift; sourceTree = "<group>"; };
+		95A0988BFDEACA6DF5316F87 /* AuthPreviewViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthPreviewViews.swift; sourceTree = "<group>"; };
+		0B8FC67C362E463895B13BCD /* LoginCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginCatalog.swift; sourceTree = "<group>"; };
+		55F611E434681280F56DC4ED /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		DFA1AB049EDDE8A8BBA1A110 /* ProfileCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCatalog.swift; sourceTree = "<group>"; };
+		2F27ACD7A60BE1263FADCA9D /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		2D1B93055675DA9A2BE5871C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		EF344DD1169CB25F53152005 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		07EA3B35B59BC03541A8030D /* AeroBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroBackdrop.swift; sourceTree = "<group>"; };
+		7B5E4867F1F3589D99094888 /* AeroBadges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroBadges.swift; sourceTree = "<group>"; };
+		DF3E0A0723ED764CD651F6DC /* AeroButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroButtons.swift; sourceTree = "<group>"; };
+		C78A4B78BD90FDB0AB797FE6 /* AeroCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroCards.swift; sourceTree = "<group>"; };
+		E183DCDEF6DD4AB3E48FB6A1 /* AeroPassportCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroPassportCard.swift; sourceTree = "<group>"; };
+		2F6828A4B206978AE106CAD0 /* AeroScreenShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroScreenShell.swift; sourceTree = "<group>"; };
+		35D95976F3116C7D3E4D934D /* AeroSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroSettings.swift; sourceTree = "<group>"; };
+		B139DA59086CA4A983F9F06C /* AeroSkeleton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroSkeleton.swift; sourceTree = "<group>"; };
+		4813690475C3E22EBFA90810 /* AeroStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroStoreTests.swift; sourceTree = "<group>"; };
+		BF744A23FA6117FC07C1C4E1 /* MockURLProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockURLProtocol.swift; sourceTree = "<group>"; };
+		B41336D08114B718AA20D20A /* TestFakes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestFakes.swift; sourceTree = "<group>"; };
+		F3108B27CE41CB68BEF1325D /* JwtAndNetworkSecurityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JwtAndNetworkSecurityTests.swift; sourceTree = "<group>"; };
+		B848F87FD1EE3110EC303319 /* KeychainSessionStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainSessionStoreTests.swift; sourceTree = "<group>"; };
+		0026925C241B27103E7AD4FA /* RemoteAuthRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteAuthRepositoryTests.swift; sourceTree = "<group>"; };
+		4194117AAF4845628D72882D /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2E6CFA4F78039270AAFA8E04 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17E00F4296AFA4010E82C1FA /* GoogleSignIn in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EB8C37DAD09B421A293611A1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9E1B1A1535828EFD7A992048 = {
+			isa = PBXGroup;
+			children = (
+				4194117AAF4845628D72882D /* Config.xcconfig */,
+				32B37CF4399D416C4E46BBD7 /* Aero */,
+				F2C2CC6FDC8CFF0E591F84CF /* AeroTests */,
+				FD2F4F7C159C39635A4823A8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FD2F4F7C159C39635A4823A8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BEC83F2CBBBAA26781DABB2B /* Aero.app */,
+				1BD76219085DBF50FCB93C5F /* AeroTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		065BE8D66CFFCA4E17E619DF /* Preferences */ = {
+			isa = PBXGroup;
+			children = (
+				B0846645226744A20897C74D /* TravelPreferences.swift */,
+			);
+			path = Preferences;
+			sourceTree = "<group>";
+		};
+		0D4BD8583F6ADA586077CBC5 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				DFA1AB049EDDE8A8BBA1A110 /* ProfileCatalog.swift */,
+				2F27ACD7A60BE1263FADCA9D /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		1FA9B3BB7A233F25539F90DA /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				9D00FEF65AD40EB944978624 /* AeroStore.swift */,
+				95A0988BFDEACA6DF5316F87 /* AuthPreviewViews.swift */,
+				0B8FC67C362E463895B13BCD /* LoginCatalog.swift */,
+				55F611E434681280F56DC4ED /* LoginView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		29252208ABA8941528A5823F /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				A9519BD9AE400BB039E043DF /* AeroAuthAPI.swift */,
+				94E9A6CFC7913A4F20E9F5EF /* GoogleIDTokenClient.swift */,
+				F0DB41C6EAF89F575437A7F4 /* JwtExpiryDecoder.swift */,
+				63E85CD84CAAAA1CDE7160F4 /* RemoteAuthRepository.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		2E2853F3D6FA8D01B08B4C8C /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				63E9081D70CB4E506E5021E8 /* AeroPalette.swift */,
+				ADE23EA343D10CA89B568912 /* AeroShapes.swift */,
+				365AE73D76B108BEE647ECAF /* AeroSpacing.swift */,
+				C9D22ED6C9489E013D0E82D2 /* AeroTheme.swift */,
+				B65D7D7517D27994E742619F /* AeroTypography.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		32B37CF4399D416C4E46BBD7 /* Aero */ = {
+			isa = PBXGroup;
+			children = (
+				9B56A91192C13D6A4297A38C /* Core */,
+				E6B4311873AE5636708568ED /* Data */,
+				811821BE015E796FD3BF860E /* DI */,
+				D541E60DB909296510597946 /* Domain */,
+				334EB6A7EF1F6270AA7DC69D /* Features */,
+				6BF48E30344C31D3B833C38D /* UI */,
+				FC47AAA77659DB504E97C6A6 /* AeroApp.swift */,
+				AC14AF0B2014DD52C91E1B70 /* Assets.xcassets */,
+				2D1B93055675DA9A2BE5871C /* Info.plist */,
+				EF344DD1169CB25F53152005 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Aero;
+			sourceTree = "<group>";
+		};
+		334EB6A7EF1F6270AA7DC69D /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				1FA9B3BB7A233F25539F90DA /* Auth */,
+				0D4BD8583F6ADA586077CBC5 /* Profile */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		3A87CEAE3603562366753249 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				5BF16646FB67B115744FEB2C /* AppEnvironment.swift */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		64F58ADEE60DDD3678951DA9 /* Security */ = {
+			isa = PBXGroup;
+			children = (
+				8443E5CAF261D4887E121590 /* AeroLogger.swift */,
+				6CF8B2E35983016F1DAE39B0 /* BiometricAuthenticator.swift */,
+				F1326A77E7A7E9D3193D50C3 /* KeychainSessionStore.swift */,
+				8BA4C89CF0C55D609A8A7CB0 /* PrivacySnapshotOverlay.swift */,
+			);
+			path = Security;
+			sourceTree = "<group>";
+		};
+		688A077284F04BD1A02C5699 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				097CDBC16404DBB87D9B2F7A /* AuthModels.swift */,
+				6E1BF4DE2F2687A65468703F /* AuthProtocols.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		6BF48E30344C31D3B833C38D /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				8F08777B793E8B793E73F42B /* Components */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		7F4989A3462ECA2ECBBAA9E8 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				213E1A1A8CA5B380D2B7ECCB /* AeroNetworkClient.swift */,
+				DC8844C1DF5BC054A2DD2DAE /* APIErrorParser.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		811821BE015E796FD3BF860E /* DI */ = {
+			isa = PBXGroup;
+			children = (
+				EF0F5A55A192B46BB8D8C160 /* AeroAppContainer.swift */,
+			);
+			path = DI;
+			sourceTree = "<group>";
+		};
+		87383FBBEAAE4FB18A2AD240 /* Preferences */ = {
+			isa = PBXGroup;
+			children = (
+				ECF9F6E8EFB354BE7BAA0DC3 /* UserDefaultsPreferencesRepository.swift */,
+			);
+			path = Preferences;
+			sourceTree = "<group>";
+		};
+		8F08777B793E8B793E73F42B /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				07EA3B35B59BC03541A8030D /* AeroBackdrop.swift */,
+				7B5E4867F1F3589D99094888 /* AeroBadges.swift */,
+				DF3E0A0723ED764CD651F6DC /* AeroButtons.swift */,
+				C78A4B78BD90FDB0AB797FE6 /* AeroCards.swift */,
+				E183DCDEF6DD4AB3E48FB6A1 /* AeroPassportCard.swift */,
+				2F6828A4B206978AE106CAD0 /* AeroScreenShell.swift */,
+				35D95976F3116C7D3E4D934D /* AeroSettings.swift */,
+				B139DA59086CA4A983F9F06C /* AeroSkeleton.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		9B56A91192C13D6A4297A38C /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				3A87CEAE3603562366753249 /* Config */,
+				64F58ADEE60DDD3678951DA9 /* Security */,
+				2E2853F3D6FA8D01B08B4C8C /* Theme */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		D486ECA7AD463AB225AD21F9 /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				BF744A23FA6117FC07C1C4E1 /* MockURLProtocol.swift */,
+				B41336D08114B718AA20D20A /* TestFakes.swift */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
+		D541E60DB909296510597946 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				688A077284F04BD1A02C5699 /* Auth */,
+				DC5B989DFAF542565A2C1298 /* Navigation */,
+				065BE8D66CFFCA4E17E619DF /* Preferences */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		DC5B989DFAF542565A2C1298 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				15867B8814F582D4374DD3DA /* AeroRoute.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		E6B4311873AE5636708568ED /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				29252208ABA8941528A5823F /* Auth */,
+				7F4989A3462ECA2ECBBAA9E8 /* Network */,
+				87383FBBEAAE4FB18A2AD240 /* Preferences */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		F2C2CC6FDC8CFF0E591F84CF /* AeroTests */ = {
+			isa = PBXGroup;
+			children = (
+				D486ECA7AD463AB225AD21F9 /* Helpers */,
+				4813690475C3E22EBFA90810 /* AeroStoreTests.swift */,
+				F3108B27CE41CB68BEF1325D /* JwtAndNetworkSecurityTests.swift */,
+				B848F87FD1EE3110EC303319 /* KeychainSessionStoreTests.swift */,
+				0026925C241B27103E7AD4FA /* RemoteAuthRepositoryTests.swift */,
+			);
+			path = AeroTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42D9433FDC05FC4C58331F21 /* Aero */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE0CB028D67AF570ACC1AEEC /* Build configuration list for PBXNativeTarget "Aero" */;
+			buildPhases = (
+				3C410EAEA00763C2E3725DE9 /* Sources */,
+				2E6CFA4F78039270AAFA8E04 /* Frameworks */,
+				549FDCEFA6FF1AB24B14D7DA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Aero;
+			packageProductDependencies = (
+				4E161C610B1323BD9752A2F2 /* GoogleSignIn */,
+			);
+			productName = Aero;
+			productReference = BEC83F2CBBBAA26781DABB2B /* Aero.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D49FA3F82342863ECEBF8209 /* AeroTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B848328976EEBB5768E2A62D /* Build configuration list for PBXNativeTarget "AeroTests" */;
+			buildPhases = (
+				DF135C11442D5067A1337037 /* Sources */,
+				EB8C37DAD09B421A293611A1 /* Frameworks */,
+				43827F4356EBDEFABF2D20F9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				487FD9C40D2282CACA7699C5 /* PBXTargetDependency */,
+			);
+			name = AeroTests;
+			productName = AeroTests;
+			productReference = 1BD76219085DBF50FCB93C5F /* AeroTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		16EEAF57BAFC2A41CAB7C99A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					42D9433FDC05FC4C58331F21 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					D49FA3F82342863ECEBF8209 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 42D9433FDC05FC4C58331F21;
+					};
+				};
+			};
+			buildConfigurationList = 96D9BD3E78F8092D18B1A057 /* Build configuration list for PBXProject "Aero" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 9E1B1A1535828EFD7A992048;
+			packageReferences = (
+				F03C55F137122B72D425452B /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
+			productRefGroup = FD2F4F7C159C39635A4823A8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42D9433FDC05FC4C58331F21 /* Aero */,
+				D49FA3F82342863ECEBF8209 /* AeroTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		549FDCEFA6FF1AB24B14D7DA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CBC1B8F80B7FC98F08761393 /* PrivacyInfo.xcprivacy in Resources */,
+				FC7F2B2B00AEEC2214B51AE3 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		43827F4356EBDEFABF2D20F9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3C410EAEA00763C2E3725DE9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				030C77D4AF4342C952F22206 /* AeroScreenShell.swift in Sources */,
+				039B690E3EA905503B3B4ACA /* AeroNetworkClient.swift in Sources */,
+				0B4BE5BA4B36C35DA639C296 /* AuthPreviewViews.swift in Sources */,
+				0F46096FEBEF1045C46FE10D /* AeroLogger.swift in Sources */,
+				1B14F2B5853B671892CE8107 /* AeroStore.swift in Sources */,
+				1CA3DF8BC1AC077419D5575A /* AeroPalette.swift in Sources */,
+				435C10C18A4A0D2DD176BFFE /* JwtExpiryDecoder.swift in Sources */,
+				440EB9403D0AEA3CA8F5328B /* ProfileCatalog.swift in Sources */,
+				4BFE82CD6C6483C362CBC46D /* AeroTypography.swift in Sources */,
+				559AB6F5E28A35147332E93E /* APIErrorParser.swift in Sources */,
+				5BBFFFEECF8D19EB758F209E /* LoginCatalog.swift in Sources */,
+				5DA707E4B35379F036A7A3CF /* LoginView.swift in Sources */,
+				69B54B85A62EF4C4D3BCF086 /* AeroAuthAPI.swift in Sources */,
+				6BE4A01CBFEF3A6F1B3BF346 /* AeroSkeleton.swift in Sources */,
+				75F3E3E2C8EE73BFAA1195B2 /* AeroBadges.swift in Sources */,
+				76D69D00BED1AC9827091DE0 /* GoogleIDTokenClient.swift in Sources */,
+				7D48998B67A6111C27939F39 /* BiometricAuthenticator.swift in Sources */,
+				8589778C8031CBE911CD58D9 /* AeroButtons.swift in Sources */,
+				951500FDEA6988059AADF3AB /* AuthProtocols.swift in Sources */,
+				97EBD548712DF62AE9073B55 /* AeroApp.swift in Sources */,
+				ABCA4F576A0F23382E8DC378 /* TravelPreferences.swift in Sources */,
+				B0DDC12C0FB111C5F18D774E /* AeroBackdrop.swift in Sources */,
+				B9520757E95B9D195D0B7FD8 /* PrivacySnapshotOverlay.swift in Sources */,
+				BA7858F00EF1CDB4C6A0DEB9 /* AeroShapes.swift in Sources */,
+				BCF50EFD8BFB90F1EA56329B /* AeroSettings.swift in Sources */,
+				C0F981B586809F54574987AF /* KeychainSessionStore.swift in Sources */,
+				C7129A76CD29AD3A333AB1C1 /* AeroPassportCard.swift in Sources */,
+				D19F3763D322431785C5340C /* AuthModels.swift in Sources */,
+				D3C61D9E07CEF5071EFEDC51 /* AeroAppContainer.swift in Sources */,
+				DDA7739F52EA90F119857F10 /* AeroCards.swift in Sources */,
+				DDDD8866350DDA5C5FF70941 /* RemoteAuthRepository.swift in Sources */,
+				E5BE866A5434B7C5103BA76C /* AeroSpacing.swift in Sources */,
+				E7CB4E572FDEDC78C8DEF033 /* AeroRoute.swift in Sources */,
+				EB8C1F6CBAF00DACE81AF922 /* AeroTheme.swift in Sources */,
+				EC756114F67C8C915EE6F35E /* ProfileView.swift in Sources */,
+				F4E4584687F4D69EC226A0C1 /* UserDefaultsPreferencesRepository.swift in Sources */,
+				FC41047AB4CB39ED2F01AFE6 /* AppEnvironment.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DF135C11442D5067A1337037 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F2A1D7BDA1AB80B2E3D3C32 /* MockURLProtocol.swift in Sources */,
+				58C2D7676D3D8C65319285B9 /* JwtAndNetworkSecurityTests.swift in Sources */,
+				8FA55BD9D5ADFFA029DCA1F3 /* RemoteAuthRepositoryTests.swift in Sources */,
+				942599FC9917393E9C80E862 /* AeroStoreTests.swift in Sources */,
+				9AA23849E738F64AE6B3F6B0 /* KeychainSessionStoreTests.swift in Sources */,
+				B589292F106509A4A495EAFE /* TestFakes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		487FD9C40D2282CACA7699C5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 42D9433FDC05FC4C58331F21 /* Aero */;
+			targetProxy = 914B50F7E15F6F4D8DE56FCB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		ACB411C50F95F6B89C636A39 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1E925F6B2F9F9DA0FB8CA409 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		ACC0E98D79888B65DD5F37A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4194117AAF4845628D72882D /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Aero/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		E357E66BA49EE83B87256150 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4194117AAF4845628D72882D /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Aero/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		09872024A11B3E6086357104 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aero.travel.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aero.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Aero";
+			};
+			name = Debug;
+		};
+		4A01BBB39104846E84E5F95A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aero.travel.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aero.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Aero";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		96D9BD3E78F8092D18B1A057 /* Build configuration list for PBXProject "Aero" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ACB411C50F95F6B89C636A39 /* Debug */,
+				1E925F6B2F9F9DA0FB8CA409 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EE0CB028D67AF570ACC1AEEC /* Build configuration list for PBXNativeTarget "Aero" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ACC0E98D79888B65DD5F37A5 /* Debug */,
+				E357E66BA49EE83B87256150 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B848328976EEBB5768E2A62D /* Build configuration list for PBXNativeTarget "AeroTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				09872024A11B3E6086357104 /* Debug */,
+				4A01BBB39104846E84E5F95A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F03C55F137122B72D425452B /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4E161C610B1323BD9752A2F2 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F03C55F137122B72D425452B /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 16EEAF57BAFC2A41CAB7C99A /* Project object */;
+}
