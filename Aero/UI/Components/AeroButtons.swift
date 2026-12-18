@@ -67,10 +67,9 @@ public struct AeroGradientButton<LabelContent: View>: View {
                     label()
                 }
             }
-            .frame(maxWidth: .infinity)
-            .frame(minHeight: spacing.primaryButtonHeight)
-            .padding(.horizontal, 18)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: spacing.primaryButtonHeight)
             .background(
                 LinearGradient(
                     colors: [palette.accent, palette.accentSecondary],
@@ -117,10 +116,9 @@ public struct AeroSecondaryButton<LabelContent: View>: View {
             HStack(spacing: 8) {
                 label()
             }
-            .frame(maxWidth: .infinity)
-            .frame(minHeight: spacing.minTouchTarget)
-            .padding(.horizontal, 18)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 9)
+            .frame(maxWidth: .infinity, minHeight: spacing.secondaryButtonHeight)
             .background(palette.cardSurface, in: corner)
             .overlay(
                 corner.stroke(palette.border, lineWidth: 1)
@@ -205,10 +203,9 @@ public struct AeroDestructiveOutlinedButton: View {
             Text(label)
                 .font(.aeroLabelLarge)
                 .foregroundStyle(palette.error.opacity(enabled ? 1.0 : 0.55))
-                .frame(maxWidth: .infinity)
-                .frame(minHeight: spacing.minTouchTarget)
-                .padding(.horizontal, 18)
-                .padding(.vertical, 12)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 9)
+                .frame(maxWidth: .infinity, minHeight: spacing.secondaryButtonHeight)
                 .background(palette.cardSurface, in: corner)
                 .overlay(
                     corner.stroke(palette.error.opacity(enabled ? 1.0 : 0.45), lineWidth: 1.2)

@@ -203,6 +203,42 @@ final class RemoteAuthRepositoryTests: XCTestCase {
         XCTAssertNil(afterSignOut)
     }
 
+    func testAvatarURLRequiresHTTPSAndBackfillsOnlyWhenMissing() async {
+        let futureExpSec = Int64(Date().timeIntervalSince1970) + 3600
+        let fakeJwt = buildUnsignedJWT(expSeconds: futureExpSec)
+
+        // 1. Insecure http:// fallback is ignored; HTTPS fallback populates avatarUrl when backend omits it.
+        MockURLProtocol.enqueue(
+            statusCode: 200,
+            jsonBody: """
+            {
+              "accessToken": "\(fakeJwt)",
+              "userId": "u-http",
+              "email": "traveler@aero.app",
+              "displayName": "AERO Traveler"
+            }
+            """
+        )
+        let insecureResult = await repository.signIn(
+            .googleIdToken("tok-http", avatarUrl: "http://example.com/avatar.jpg")
+        )
+        guard case let .success(insecureSession) = insecureResult else {
+            return XCTFail("Expected success")
+        }
+        XCTAssertNil(insecureSession.user.avatarUrl)
+
+        // Backfill missing avatarUrl with HTTPS photo URL
+        let httpsPhoto = "https://lh3.googleusercontent.com/a/photo=s192"
+        let backfilled = await repository.updateAvatarURLIfMissing(httpsPhoto)
+        XCTAssertEqual(backfilled?.user.avatarUrl, httpsPhoto)
+        let savedBackfill = await sessionStore.loadSession()
+        XCTAssertEqual(savedBackfill?.user.avatarUrl, httpsPhoto)
+
+        // Subsequent update does not overwrite existing avatarUrl
+        let existingPhoto = await repository.updateAvatarURLIfMissing("https://lh3.googleusercontent.com/a/other=s192")
+        XCTAssertEqual(existingPhoto?.user.avatarUrl, httpsPhoto)
+    }
+
     private func buildUnsignedJWT(expSeconds: Int64) -> String {
         func base64URL(_ text: String) -> String {
             Data(text.utf8).base64EncodedString()

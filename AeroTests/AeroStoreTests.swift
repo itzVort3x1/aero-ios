@@ -117,6 +117,59 @@ final class AeroStoreTests: XCTestCase {
         XCTAssertEqual(storeAllowed.preferences.currency, .jpy)
     }
 
+    func testStartBackfillsGoogleAvatarAndProfileModelFiltersHTTPS() async {
+        let photoURL = "https://lh3.googleusercontent.com/a/traveler=s192"
+        let repo = FakeAuthRepository(restoredSession: FakeAuthRepository.sampleSession)
+        let googleClient = FakeGoogleIDTokenClient(signedInAvatarURL: photoURL)
+        let store = makeStore(authRepository: repo, googleClient: googleClient)
+
+        await store.start()
+
+        guard case let .profile(updatedSession) = store.route else {
+            return XCTFail("Expected .profile route")
+        }
+        XCTAssertEqual(updatedSession.user.avatarUrl, photoURL)
+
+        let model = buildProfileUIModel(
+            session: updatedSession,
+            preferences: store.preferences,
+            passportStats: store.passportStats,
+            isSyncing: false,
+            syncSucceeded: nil,
+            syncBannerMessage: nil
+        )
+        XCTAssertEqual(model.avatarURL?.absoluteString, photoURL)
+
+        let insecureUser = AuthSession(
+            user: AeroUser(id: "u2", displayName: "Insecure", email: "i@aero.app", avatarUrl: "http://bad.example/a.png"),
+            provider: .google
+        )
+        let insecureModel = buildProfileUIModel(
+            session: insecureUser,
+            preferences: store.preferences,
+            passportStats: store.passportStats,
+            isSyncing: false,
+            syncSucceeded: nil,
+            syncBannerMessage: nil
+        )
+        XCTAssertNil(insecureModel.avatarURL)
+    }
+
+    func testContinueWithGoogleForwardsAvatarURLToRepository() async {
+        let photoURL = "https://lh3.googleusercontent.com/a/signin=s192"
+        let googleClient = FakeGoogleIDTokenClient(
+            outcome: .success(idToken: "tok-123", avatarUrl: photoURL)
+        )
+        let repo = FakeAuthRepository()
+        let store = makeStore(authRepository: repo, googleClient: googleClient)
+
+        store.continueWithGoogle()
+        try? await Task.sleep(nanoseconds: 40_000_000)
+
+        let recorded = await repo.lastSignInRequest
+        XCTAssertEqual(recorded, .googleIdToken("tok-123", avatarUrl: photoURL))
+    }
+
     private func makeStore(
         authRepository: FakeAuthRepository = FakeAuthRepository(),
         googleClient: FakeGoogleIDTokenClient? = nil,

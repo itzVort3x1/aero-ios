@@ -33,38 +33,22 @@ public struct AeroScreenShell<Content: View, BottomBar: View>: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: spacing.md) {
                     content()
+
+                    if BottomBar.self != EmptyView.self {
+                        VStack(spacing: spacing.sm) {
+                            bottomBar()
+                        }
+                        .padding(.top, spacing.xs)
+                        .frame(maxWidth: .infinity)
+                    }
                 }
                 .padding(.horizontal, spacing.screenHorizontal)
                 .padding(.top, spacing.screenVertical)
-                .padding(.bottom, spacing.xl)
-                .frame(maxWidth: 620)
+                .padding(.bottom, spacing.lg)
+                .frame(maxWidth: 580)
                 .frame(maxWidth: .infinity)
             }
             .scrollIndicators(.hidden)
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if BottomBar.self != EmptyView.self {
-                VStack(spacing: spacing.sm) {
-                    bottomBar()
-                }
-                .padding(.horizontal, spacing.screenHorizontal)
-                .padding(.top, spacing.xs)
-                .padding(.bottom, spacing.xs)
-                .frame(maxWidth: 620)
-                .frame(maxWidth: .infinity)
-                .background(
-                    LinearGradient(
-                        colors: [
-                            palette.background.opacity(0.0),
-                            palette.background.opacity(0.92),
-                            palette.background
-                        ],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                    .ignoresSafeArea(edges: .bottom)
-                )
-            }
         }
     }
 }

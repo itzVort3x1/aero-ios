@@ -69,6 +69,14 @@ public final class AeroStore {
             if case .login = route, !isSubmittingGoogle {
                 route = .profile(restored)
             }
+            if restored.provider == .google,
+               restored.user.avatarUrl == nil,
+               let resolvedAvatarURL = await googleIDTokenClient.currentSignedInAvatarURL(),
+               let updated = await authRepository.updateAvatarURLIfMissing(resolvedAvatarURL) {
+                if case .profile = route, !isSubmittingGoogle {
+                    route = .profile(updated)
+                }
+            }
         }
     }
 
@@ -95,17 +103,17 @@ public final class AeroStore {
                 errorMessage = message
                 route = .login
 
-            case let .success(idToken):
-                await exchangeGoogleTokenWithBackend(idToken)
+            case let .success(idToken, avatarUrl):
+                await exchangeGoogleTokenWithBackend(idToken, avatarUrl: avatarUrl)
             }
         }
     }
 
-    private func exchangeGoogleTokenWithBackend(_ idToken: String) async {
+    private func exchangeGoogleTokenWithBackend(_ idToken: String, avatarUrl: String?) async {
         route = .authHandoff
         errorMessage = nil
 
-        let result = await authRepository.signIn(.googleIdToken(idToken))
+        let result = await authRepository.signIn(.googleIdToken(idToken, avatarUrl: avatarUrl))
         if Task.isCancelled { return }
 
         switch result {

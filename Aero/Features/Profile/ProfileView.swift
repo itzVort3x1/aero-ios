@@ -97,6 +97,7 @@ public struct ProfileView: View {
 
             AeroPassportHeroCard(
                 avatarInitial: model.avatarInitial,
+                avatarURL: model.avatarURL,
                 displayName: model.displayName,
                 email: model.email,
                 providerBadge: model.providerBadge,

@@ -14,7 +14,7 @@ public protocol SessionStoring: Sendable {
 }
 
 public enum GoogleCredentialOutcome: Equatable, Sendable {
-    case success(idToken: String)
+    case success(idToken: String, avatarUrl: String? = nil)
     case cancelled(reason: String?)
     case error(message: String)
 }
@@ -23,6 +23,7 @@ public enum GoogleCredentialOutcome: Equatable, Sendable {
 @MainActor
 public protocol GoogleIDTokenProviding: AnyObject {
     func requestGoogleIDToken() async -> GoogleCredentialOutcome
+    func currentSignedInAvatarURL() async -> String?
     func clearCredentialState() async
 }
 
@@ -33,6 +34,7 @@ public protocol AuthRepositoryProtocol: Sendable {
 
     func restoreSession() async -> AuthSession?
     func signIn(_ request: AuthSignInRequest) async -> AuthResult
+    func updateAvatarURLIfMissing(_ avatarUrl: String) async -> AuthSession?
     func fetchPassportTripSummary() async -> Result<PassportTripSummary, Error>
     func verifyAuthenticatedTrips() async -> Result<Int, Error>
     func handleUnauthorized() async

@@ -25,6 +25,7 @@ public struct AeroToggleDescriptor: Identifiable, Sendable {
 /// Declarative UI configuration for Traveler Profile & Settings derived from domain state.
 public struct ProfileUIModel: Equatable, Sendable {
     public let avatarInitial: String
+    public let avatarURL: URL?
     public let displayName: String
     public let email: String
     public let providerBadge: String
@@ -121,8 +122,11 @@ public func buildProfileUIModel(
         )
     ]
 
+    let verifiedAvatarURL = AeroUser.verifiedHTTPSAvatarURL(from: session.user.avatarUrl)
+
     return ProfileUIModel(
         avatarInitial: initial,
+        avatarURL: verifiedAvatarURL,
         displayName: session.user.displayName,
         email: session.user.email,
         providerBadge: session.provider.passportBadge,

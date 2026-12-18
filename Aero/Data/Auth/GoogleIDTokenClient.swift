@@ -61,7 +61,8 @@ public final class GoogleSignInIDTokenClient: GoogleIDTokenProviding {
             guard let idToken = result.user.idToken?.tokenString, !idToken.isEmpty else {
                 return .error(message: "Google Sign-In did not return an ID token.")
             }
-            return .success(idToken: idToken)
+            let avatarUrl = Self.verifiedHTTPSAvatarURL(for: result.user)
+            return .success(idToken: idToken, avatarUrl: avatarUrl)
         } catch let error as NSError {
             if error.domain == kGIDSignInErrorDomain && error.code == GIDSignInError.canceled.rawValue {
                 AeroLogger.auth.info("Google Sign-In cancelled by user")
@@ -77,11 +78,57 @@ public final class GoogleSignInIDTokenClient: GoogleIDTokenProviding {
         #endif
     }
 
+    public func currentSignedInAvatarURL() async -> String? {
+        guard environment.isGoogleSignInConfigured else {
+            return nil
+        }
+
+        #if canImport(GoogleSignIn)
+        if let currentUser = GIDSignIn.sharedInstance.currentUser,
+           let avatar = Self.verifiedHTTPSAvatarURL(for: currentUser) {
+            return avatar
+        }
+
+        if GIDSignIn.sharedInstance.configuration == nil {
+            GIDSignIn.sharedInstance.configuration = GIDConfiguration(
+                clientID: environment.googleIOSClientID,
+                serverClientID: environment.googleWebClientID
+            )
+        }
+
+        guard GIDSignIn.sharedInstance.hasPreviousSignIn() else {
+            return nil
+        }
+
+        do {
+            let restoredUser = try await GIDSignIn.sharedInstance.restorePreviousSignIn()
+            return Self.verifiedHTTPSAvatarURL(for: restoredUser)
+        } catch {
+            return nil
+        }
+        #else
+        return nil
+        #endif
+    }
+
     public func clearCredentialState() async {
         #if canImport(GoogleSignIn)
         GIDSignIn.sharedInstance.signOut()
         #endif
     }
+
+    #if canImport(GoogleSignIn)
+    private static func verifiedHTTPSAvatarURL(for user: GIDGoogleUser) -> String? {
+        guard let profile = user.profile,
+              profile.hasImage,
+              let url = profile.imageURL(withDimension: 192),
+              url.scheme?.lowercased() == "https"
+        else {
+            return nil
+        }
+        return url.absoluteString
+    }
+    #endif
 
     private func generateSHA256Nonce() -> String? {
         var bytes = [UInt8](repeating: 0, count: 32)

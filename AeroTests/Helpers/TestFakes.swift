@@ -67,14 +67,23 @@ actor InMemorySessionStore: SessionStoring {
 @MainActor
 final class FakeGoogleIDTokenClient: GoogleIDTokenProviding {
     var outcome: GoogleCredentialOutcome
+    var signedInAvatarURL: String?
     var clearCount = 0
 
-    init(outcome: GoogleCredentialOutcome = .success(idToken: "google-id-token-test")) {
+    init(
+        outcome: GoogleCredentialOutcome = .success(idToken: "google-id-token-test"),
+        signedInAvatarURL: String? = nil
+    ) {
         self.outcome = outcome
+        self.signedInAvatarURL = signedInAvatarURL
     }
 
     func requestGoogleIDToken() async -> GoogleCredentialOutcome {
         outcome
+    }
+
+    func currentSignedInAvatarURL() async -> String? {
+        signedInAvatarURL
     }
 
     func clearCredentialState() async {
@@ -121,6 +130,7 @@ actor FakeAuthRepository: AuthRepositoryProtocol {
     var tripSummaryResult: Result<PassportTripSummary, Error>
     var signOutCount = 0
     var signInDelayNanoseconds: UInt64 = 0
+    var lastSignInRequest: AuthSignInRequest?
 
     private let continuation: AsyncStream<String>.Continuation
     nonisolated let sessionExpiredStream: AsyncStream<String>
@@ -150,6 +160,7 @@ actor FakeAuthRepository: AuthRepositoryProtocol {
     }
 
     func signIn(_ request: AuthSignInRequest) async -> AuthResult {
+        lastSignInRequest = request
         if signInDelayNanoseconds > 0 {
             try? await Task.sleep(nanoseconds: signInDelayNanoseconds)
         }
@@ -166,6 +177,29 @@ actor FakeAuthRepository: AuthRepositoryProtocol {
             storedSession = session
         }
         return signInResult
+    }
+
+    func updateAvatarURLIfMissing(_ avatarUrl: String) async -> AuthSession? {
+        guard let session = storedSession,
+              !session.isGuestDemo,
+              session.user.avatarUrl == nil
+        else {
+            return storedSession
+        }
+        let updated = AuthSession(
+            user: AeroUser(
+                id: session.user.id,
+                displayName: session.user.displayName,
+                email: session.user.email,
+                avatarUrl: avatarUrl
+            ),
+            provider: session.provider,
+            isGuestDemo: session.isGuestDemo,
+            accessToken: session.accessToken,
+            expiresAtEpochMs: session.expiresAtEpochMs
+        )
+        storedSession = updated
+        return updated
     }
 
     func fetchPassportTripSummary() async -> Result<PassportTripSummary, Error> {

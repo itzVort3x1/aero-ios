@@ -3,7 +3,7 @@
 
 PRODUCT_BUNDLE_IDENTIFIER = com.aero.travel
 MARKETING_VERSION = 1.0.0
-CURRENT_PROJECT_VERSION = 1
+CURRENT_PROJECT_VERSION = 2
 
 // Live AERO Spring Boot backend base URL (HTTPS required for non-local hosts)
 AERO_API_BASE_URL = https:/$()/aero-backend-muy9.onrender.com/

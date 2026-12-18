@@ -19,6 +19,7 @@ public struct AeroPassportHeroCard: View {
     @Environment(\.aeroShapes) private var shapes
 
     private let avatarInitial: String
+    private let avatarURL: URL?
     private let displayName: String
     private let email: String
     private let providerBadge: String
@@ -26,12 +27,14 @@ public struct AeroPassportHeroCard: View {
 
     public init(
         avatarInitial: String,
+        avatarURL: URL? = nil,
         displayName: String,
         email: String,
         providerBadge: String,
         metrics: [AeroPassportMetric]
     ) {
         self.avatarInitial = avatarInitial
+        self.avatarURL = avatarURL
         self.displayName = displayName
         self.email = email
         self.providerBadge = providerBadge
@@ -52,19 +55,33 @@ public struct AeroPassportHeroCard: View {
 
             VStack(alignment: .leading, spacing: 14) {
                 HStack(alignment: .center, spacing: 14) {
-                    Text(avatarInitial)
-                        .font(.system(.headline, design: .default, weight: .black))
-                        .foregroundStyle(Color.white)
-                        .frame(width: 48, height: 48)
-                        .background(
-                            Color.white.opacity(0.20),
-                            in: RoundedRectangle(cornerRadius: 15, style: .continuous)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 15, style: .continuous)
-                                .stroke(Color.white.opacity(0.30), lineWidth: 1)
-                        )
-                        .accessibilityHidden(true)
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 15, style: .continuous)
+                            .fill(Color.white.opacity(0.20))
+
+                        Text(avatarInitial)
+                            .font(.system(.headline, design: .default, weight: .black))
+                            .foregroundStyle(Color.white)
+
+                        if let avatarURL {
+                            AsyncImage(url: avatarURL) { phase in
+                                if case let .success(image) = phase {
+                                    image
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 48, height: 48)
+                                        .transition(.opacity)
+                                }
+                            }
+                        }
+                    }
+                    .frame(width: 48, height: 48)
+                    .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 15, style: .continuous)
+                            .stroke(Color.white.opacity(0.30), lineWidth: 1)
+                    )
+                    .accessibilityHidden(true)
 
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(alignment: .center, spacing: 8) {

@@ -14,12 +14,12 @@ public struct RemoteGoogleAuthStrategy: AuthProviderStrategy {
     }
 
     public func authenticate(_ request: AuthSignInRequest) async -> AuthResult {
-        guard case let .googleIdToken(idToken) = request else {
+        guard case let .googleIdToken(idToken, avatarUrl) = request else {
             return .failure("Invalid Google sign-in request.")
         }
         do {
             let response = try await authAPI.loginWithGoogle(idToken: idToken)
-            return .success(response.toAuthSession(provider: .google))
+            return .success(response.toAuthSession(provider: .google, fallbackAvatarUrl: avatarUrl))
         } catch {
             return .failure(APIErrorParser().toUserMessage(error))
         }
@@ -203,6 +203,33 @@ public actor RemoteAuthRepository: AuthRepositoryProtocol {
         }
     }
 
+    public func updateAvatarURLIfMissing(_ avatarUrl: String) async -> AuthSession? {
+        guard let sanitized = AeroUser.verifiedHTTPSAvatarURL(from: avatarUrl)?.absoluteString,
+              let existing = activeSession,
+              !existing.isGuestDemo,
+              existing.user.avatarUrl == nil
+        else {
+            return activeSession
+        }
+
+        let updatedUser = AeroUser(
+            id: existing.user.id,
+            displayName: existing.user.displayName,
+            email: existing.user.email,
+            avatarUrl: sanitized
+        )
+        let updatedSession = AuthSession(
+            user: updatedUser,
+            provider: existing.provider,
+            isGuestDemo: existing.isGuestDemo,
+            accessToken: existing.accessToken,
+            expiresAtEpochMs: existing.expiresAtEpochMs
+        )
+        activeSession = updatedSession
+        await sessionStore.saveSession(updatedSession)
+        return updatedSession
+    }
+
     public func signOut() async {
         activeSession = nil
         await sessionStore.clearSession()
@@ -210,12 +237,15 @@ public actor RemoteAuthRepository: AuthRepositoryProtocol {
 }
 
 private extension AuthResponseDTO {
-    func toAuthSession(provider: AuthProvider) -> AuthSession {
-        AuthSession(
+    func toAuthSession(provider: AuthProvider, fallbackAvatarUrl: String? = nil) -> AuthSession {
+        let resolvedAvatarUrl = AeroUser.verifiedHTTPSAvatarURL(from: avatarUrl)?.absoluteString
+            ?? AeroUser.verifiedHTTPSAvatarURL(from: fallbackAvatarUrl)?.absoluteString
+        return AuthSession(
             user: AeroUser(
                 id: userId,
                 displayName: displayName,
-                email: email
+                email: email,
+                avatarUrl: resolvedAvatarUrl
             ),
             provider: provider,
             isGuestDemo: false,

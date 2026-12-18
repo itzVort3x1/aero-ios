@@ -33,8 +33,6 @@ public struct AeroNavigationHeader: View {
     }
 
     public var body: some View {
-        let pillShape = RoundedRectangle(cornerRadius: shapes.buttonRadius, style: .continuous)
-
         HStack(alignment: .center, spacing: 10) {
             Button {
                 AeroHaptics.triggerSelection()
@@ -44,11 +42,12 @@ public struct AeroNavigationHeader: View {
                     .font(.system(.footnote, design: .default, weight: .bold))
                     .foregroundStyle(palette.primaryText)
                     .lineLimit(1)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
-                    .frame(minHeight: spacing.minTouchTarget)
-                    .background(palette.cardSurface, in: pillShape)
-                    .overlay(pillShape.stroke(palette.border, lineWidth: 1))
+                    .padding(.horizontal, 13)
+                    .padding(.vertical, 8)
+                    .background(palette.cardSurface, in: Capsule())
+                    .overlay(Capsule().stroke(palette.border, lineWidth: 1))
+                    .frame(minHeight: spacing.iosMinTouchTarget)
+                    .contentShape(Capsule())
             }
             .buttonStyle(AeroPressButtonStyle())
 
@@ -57,10 +56,12 @@ public struct AeroNavigationHeader: View {
                     .font(.aeroTelemetryMono)
                     .foregroundStyle(palette.accent)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.85)
                 Text(title)
                     .font(.system(.headline, design: .default, weight: .bold))
                     .foregroundStyle(palette.primaryText)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.82)
                     .accessibilityAddTraits(.isHeader)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -121,7 +122,7 @@ public struct AeroSettingSectionCard<Content: View>: View {
 
     public var body: some View {
         AeroGlassCard(cornerRadius: shapes.heroRadius) {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .center) {
                     Text(title)
                         .font(.aeroTitleMedium)
@@ -138,7 +139,7 @@ public struct AeroSettingSectionCard<Content: View>: View {
 
                 content()
             }
-            .padding(14)
+            .padding(12)
         }
     }
 }
@@ -195,8 +196,8 @@ public struct AeroTogglePreferenceRow: View {
                         Capsule().stroke(isOn ? Color.clear : palette.border, lineWidth: 1)
                     )
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: spacing.minTouchTarget, alignment: .leading)
             .contentShape(rowShape)
             .overlay(rowShape.stroke(palette.border, lineWidth: 1))
@@ -247,6 +248,8 @@ public struct AeroSegmentedSelector<Option: Hashable>: View {
                         .font(.system(.footnote, design: .default, weight: isSelected ? .bold : .semibold))
                         .foregroundStyle(isSelected ? palette.ctaText : palette.mutedText)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                        .padding(.horizontal, 6)
                         .frame(maxWidth: .infinity, minHeight: spacing.minTouchTarget)
                         .background {
                             if isSelected {
@@ -299,9 +302,10 @@ public struct AeroCompactPreferencePill: View {
                 .font(.aeroCompactMono)
                 .foregroundStyle(palette.primaryText)
                 .lineLimit(1)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-                .frame(maxWidth: .infinity, minHeight: spacing.minTouchTarget)
+                .minimumScaleFactor(0.85)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: spacing.iosMinTouchTarget)
                 .background(palette.cardSurface, in: shape)
                 .overlay(shape.stroke(palette.border, lineWidth: 1))
         }

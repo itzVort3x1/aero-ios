@@ -42,6 +42,20 @@ public struct AeroUser: Codable, Equatable, Hashable, Sendable {
         self.email = email
         self.avatarUrl = avatarUrl
     }
+
+    /// Validates an optional avatar URL string, permitting only well-formed `https://` URLs with a non-empty host.
+    public static func verifiedHTTPSAvatarURL(from raw: String?) -> URL? {
+        guard let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !trimmed.isEmpty,
+              let url = URL(string: trimmed),
+              url.scheme?.lowercased() == "https",
+              let host = url.host(),
+              !host.isEmpty
+        else {
+            return nil
+        }
+        return url
+    }
 }
 
 public struct AuthSession: Codable, Equatable, Hashable, Sendable {
@@ -74,7 +88,7 @@ public struct AuthSession: Codable, Equatable, Hashable, Sendable {
 /// Extensible sign-in request contract supporting Google OAuth ID token exchange,
 /// future Apple Sign-In, Dev Login, and offline Guest Demo.
 public enum AuthSignInRequest: Equatable, Sendable {
-    case googleIdToken(String)
+    case googleIdToken(String, avatarUrl: String? = nil)
     case appleIdToken(String)
     case devCredentials(email: String, displayName: String)
     case guestDemo

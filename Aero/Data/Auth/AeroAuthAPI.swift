@@ -23,6 +23,7 @@ public struct AuthResponseDTO: Decodable, Sendable {
     public let userId: String
     public let email: String
     public let displayName: String
+    public let avatarUrl: String?
 }
 
 public struct TripSummaryDTO: Decodable, Sendable {
