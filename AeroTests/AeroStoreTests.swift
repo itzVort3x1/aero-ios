@@ -119,13 +119,13 @@ final class AeroStoreTests: XCTestCase {
 
     private func makeStore(
         authRepository: FakeAuthRepository = FakeAuthRepository(),
-        googleClient: FakeGoogleIDTokenClient = FakeGoogleIDTokenClient(),
+        googleClient: FakeGoogleIDTokenClient? = nil,
         preferencesRepo: InMemoryPreferencesStore = InMemoryPreferencesStore(),
         biometricAuth: FakeBiometricAuthenticator = FakeBiometricAuthenticator()
     ) -> AeroStore {
         AeroStore(
             authRepository: authRepository,
-            googleIDTokenClient: googleClient,
+            googleIDTokenClient: googleClient ?? FakeGoogleIDTokenClient(),
             userPreferencesRepository: preferencesRepo,
             offlineCacheStatsProvider: FixedOfflineCacheStatsProvider(label: "48.2 MB"),
             biometricAuthenticator: biometricAuth

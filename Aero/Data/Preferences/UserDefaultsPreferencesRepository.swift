@@ -54,30 +54,28 @@ public final class UserDefaultsPreferencesRepository: UserPreferencesStoring, @u
 /// without invoking restricted volume-level disk space APIs.
 public struct SandboxOfflineCacheStatsProvider: OfflineCacheStatsProviding {
     private static let offlineDirectoryName = "aero_offline"
-    private let fileManager: FileManager
 
-    public init(fileManager: FileManager = .default) {
-        self.fileManager = fileManager
-    }
+    public init() {}
 
     public func currentCachedMbLabel() -> String {
+        let fileManager = FileManager.default
         var totalBytes: Int64 = 0
 
         if let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
             let offlineDir = appSupport.appendingPathComponent(Self.offlineDirectoryName, isDirectory: true)
-            totalBytes += directorySizeBytes(at: offlineDir)
+            totalBytes += directorySizeBytes(at: offlineDir, using: fileManager)
         }
 
         if let cachesDir = fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first {
             let aeroCaches = cachesDir.appendingPathComponent(Self.offlineDirectoryName, isDirectory: true)
-            totalBytes += directorySizeBytes(at: aeroCaches)
+            totalBytes += directorySizeBytes(at: aeroCaches, using: fileManager)
         }
 
         let megabytes = Double(totalBytes) / (1024.0 * 1024.0)
         return String(format: "%.1f MB", locale: Locale(identifier: "en_US_POSIX"), megabytes)
     }
 
-    private func directorySizeBytes(at url: URL) -> Int64 {
+    private func directorySizeBytes(at url: URL, using fileManager: FileManager) -> Int64 {
         guard fileManager.fileExists(atPath: url.path) else { return 0 }
         guard let enumerator = fileManager.enumerator(
             at: url,
